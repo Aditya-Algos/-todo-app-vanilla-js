@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tasks — todo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <header class="app__header">
+      <h1 class="logo">
+        <span class="logo__prompt">$</span> tasks<span class="cursor">_</span>
+      </h1>
+      <p class="tally" id="tally">// no tasks yet</p>
+    </header>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <span class="composer__glyph">›</span>
+      <input
+        type="text"
+        id="taskInput"
+        class="composer__input"
+        placeholder="add a task and hit enter"
+        maxlength="120"
+      >
+      <button type="submit" class="composer__submit" aria-label="Add task">
+        add
+      </button>
+    </form>
+
+    <div class="filters" id="filters">
+      <button class="filter is-active" data-filter="all">all</button>
+      <button class="filter" data-filter="active">active</button>
+      <button class="filter" data-filter="done">done</button>
+      <button class="filter-clear" id="clearDone" type="button">clear done</button>
+    </div>
+
+    <ul class="list" id="list"></ul>
+
+    <p class="empty" id="emptyState">// nothing here — add your first task above</p>
+
+  </main>
+
+  <footer class="foot">built with vanilla js · no framework, no dependencies</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
